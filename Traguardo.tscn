@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c4qlndiyo3iay"]
+
+[ext_resource type="Script" uid="uid://vfgomvjwe7n0" path="res://Traguardo.gd" id="1_traguardo"]
+
+[sub_resource type="RectangleShape2D" id="shape_traguardo"]
+size = Vector2(48, 200)
+
+[node name="Traguardo" type="Area2D" unique_id=1239998201]
+collision_layer = 0
+script = ExtResource("1_traguardo")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=1338266254]
+shape = SubResource("shape_traguardo")
+debug_color = Color(0, 0.6, 0.7019608, 0.45882353)
+
+[node name="Vis" type="ColorRect" parent="." unique_id=163396031]
+z_index = -1
+offset_left = -24.0
+offset_top = -100.0
+offset_right = 24.0
+offset_bottom = 100.0
+color = Color(1, 0.9490196, 0.6, 0)

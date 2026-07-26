@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b5sraxdqe60sn"]
+
+[ext_resource type="Script" uid="uid://cgf6fhj7d77ia" path="res://Scintilla.gd" id="1_yi6x5"]
+[ext_resource type="Texture2D" uid="uid://cd6bfjrbaqwew" path="res://Assets/Fx/Sprites/Pick Feedback/pick-feedback1.png" id="2_d6sxk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5na7"]
+radius = 4.0
+
+[sub_resource type="Gradient" id="Gradient_6po1k"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yi6x5"]
+gradient = SubResource("Gradient_6po1k")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnh5n"]
+atlas = ExtResource("2_d6sxk")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5na7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnh5n")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Scintilla" type="Area2D" unique_id=1257609395]
+collision_layer = 0
+script = ExtResource("1_yi6x5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413425987]
+shape = SubResource("CircleShape2D_n5na7")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1868235075]
+color = Color(0.8629238, 0.9649169, 0.9696608, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_yi6x5")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1049576437]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_n5na7")
+animation = &"idle"

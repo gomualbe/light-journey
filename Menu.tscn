@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://cnj10y8tgjv8e"]
+
+[ext_resource type="Script" uid="uid://cspiscc2acyi4" path="res://Menu.gd" id="1_5yleq"]
+[ext_resource type="FontFile" uid="uid://c2qvus2yi50ni" path="res://PressStart2P.ttf" id="3_ylpcl"]
+[ext_resource type="AudioStream" uid="uid://gbwds47tqvvw" path="res://hover.wav" id="4_dlksc"]
+[ext_resource type="Texture2D" uid="uid://d8oecg2jqcxt" path="res://ui_assets.png" id="4_n4eug"]
+[ext_resource type="AudioStream" uid="uid://c6vuvpjnt8g74" path="res://click.wav" id="5_n4eug"]
+[ext_resource type="AudioStream" uid="uid://bvrw3i0dpy5la" path="res://menu_music.wav" id="6_n4eug"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n4eug"]
+load_path = "res://.godot/imported/menu_bg.png-0d96b5b1d5fbfa0617f48da730c1636f.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xucoo"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(1, 130, 46, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0s1l"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_xucoo")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h06ok"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(97, 130, 46, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_elwp8"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_h06ok")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnkgh"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(48, 129, 48, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ktlje"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_mnkgh")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlksc"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(1, 130, 46, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n4eug"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_dlksc")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0s1l"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(97, 130, 46, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1igrg"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_v0s1l")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p1lm"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(48, 129, 48, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hcwhg"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+texture = SubResource("AtlasTexture_5p1lm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n5na7"]
+content_margin_left = 17.0
+content_margin_top = 13.0
+content_margin_right = 17.0
+content_margin_bottom = 14.0
+texture = ExtResource("4_n4eug")
+region_rect = Rect2(1, 145, 46, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpg67"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(97, 145, 46, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yljsd"]
+content_margin_left = 17.0
+content_margin_top = 13.0
+content_margin_right = 17.0
+content_margin_bottom = 14.0
+texture = SubResource("AtlasTexture_dpg67")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcwhg"]
+atlas = ExtResource("4_n4eug")
+region = Rect2(48, 144, 48, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dlksc"]
+content_margin_left = 17.0
+content_margin_top = 13.0
+content_margin_right = 17.0
+content_margin_bottom = 14.0
+texture = SubResource("AtlasTexture_hcwhg")
+
+[node name="Menu" type="Control" unique_id=1076695389]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5yleq")
+scena_gioco = "uid://bkloixjp6f1uy"
+
+[node name="Background" type="TextureRect" parent="." unique_id=1407146203]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("CompressedTexture2D_n4eug")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1913705837]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 120.0
+offset_right = 810.0
+offset_bottom = 160.0
+theme_override_colors/default_color = Color(0.94963676, 0.94683355, 0.9927278, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.654902)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/normal_font = ExtResource("3_ylpcl")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[pulse freq=1.2][shake rate=2.9 level=7]Light Journey"
+fit_content = true
+autowrap_mode = 0
+autowrap_trim_flags = 0
+tab_size = 9
+
+[node name="CenterColumn" type="VBoxContainer" parent="." unique_id=138264426]
+layout_mode = 0
+offset_left = 501.05
+offset_top = 431.0
+offset_right = 650.05
+offset_bottom = 507.0
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="Button" parent="CenterColumn" unique_id=1014416939]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ylpcl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v0s1l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_elwp8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ktlje")
+text = "Play"
+
+[node name="ComandiButton" type="Button" parent="CenterColumn" unique_id=624602802]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ylpcl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_n4eug")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1igrg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hcwhg")
+text = "Commands"
+
+[node name="ComandiPanel" type="Panel" parent="." unique_id=1116037172]
+visible = false
+light_mask = 0
+visibility_layer = 2
+texture_filter = 1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ComandiText" type="RichTextLabel" parent="ComandiPanel" unique_id=1921695973]
+layout_mode = 0
+offset_left = 279.5
+offset_top = 90.0
+offset_right = 872.5
+offset_bottom = 501.0
+theme_override_fonts/normal_font = ExtResource("3_ylpcl")
+bbcode_enabled = true
+text = "[center][color=#ffe08a]COMMANDS for[/color] [color=#fCbf1a][wave]Keyboard[/wave][/color][/center]
+
+[color=#9cd7ff]Movements[/color]      A / D  or  Arrows
+
+[color=#9cd7ff]Jump/Double[/color]    Space
+
+[color=#9cd7ff]Dash[/color]           Shift
+
+[color=#9cd7ff]Shoot[/color]          J
+
+
+
+
+
+
+
+[center][color=#ffe08a]COMMANDS for[/color] [color=#fCbf1a][wave]Controller[/wave][/color][/center]
+
+[color=#9cd7ff]Movements[/color]      D-Pad or L-Stick
+
+[color=#9cd7ff]Jump/Double[/color]    A (Xbox) / Cross (PS)
+
+[color=#9cd7ff]Dash[/color]           X (Xbox) / Square (PS)
+
+[color=#9cd7ff]Shoot[/color]          RB (Xbox) / R1 (PS)"
+
+[node name="CloseButton" type="Button" parent="ComandiPanel" unique_id=2126238547]
+texture_filter = 1
+layout_mode = 0
+offset_left = 519.0
+offset_top = 575.0
+offset_right = 633.0
+offset_bottom = 618.0
+theme_override_fonts/font = ExtResource("3_ylpcl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_n5na7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yljsd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dlksc")
+text = "Close"
+
+[node name="SfxHover" type="AudioStreamPlayer" parent="." unique_id=1853411332]
+stream = ExtResource("4_dlksc")
+bus = &"SFX"
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="." unique_id=156806721]
+stream = ExtResource("5_n4eug")
+bus = &"SFX"
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="." unique_id=1094433659]
+stream = ExtResource("6_n4eug")
+bus = &"Music"

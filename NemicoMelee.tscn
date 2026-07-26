@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://eh3h1ge17n5p"]
+
+[ext_resource type="Shader" uid="uid://be8ybgvf4t11p" path="res://silhouette.gdshader" id="1_w013r"]
+[ext_resource type="Script" uid="uid://dnpewdgnnbjf3" path="res://NemicoMelee.gd" id="1_y3ovb"]
+[ext_resource type="PackedScene" uid="uid://b5sraxdqe60sn" path="res://Scintilla.tscn" id="2_svga5"]
+[ext_resource type="Texture2D" uid="uid://0x557d7wwonq" path="res://Assets/Characters/Enemies/Ghost/Spritesheets/ghost.png" id="4_3xso1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5na7"]
+size = Vector2(26, 29)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yljsd"]
+radius = 180.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8t03e"]
+shader = ExtResource("1_w013r")
+shader_parameter/tinta = Color(0.24780053, 0.24780053, 0.33183005, 1)
+shader_parameter/forza = 1.0
+shader_parameter/luminosita = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32c0c"]
+atlas = ExtResource("4_3xso1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7hq7"]
+atlas = ExtResource("4_3xso1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhtj8"]
+atlas = ExtResource("4_3xso1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m2pt"]
+atlas = ExtResource("4_3xso1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5na7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32c0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7hq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhtj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m2pt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="NemicoMelee" type="CharacterBody2D" unique_id=300804528]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_y3ovb")
+scintilla_scene = ExtResource("2_svga5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1066550560]
+position = Vector2(1, 3.5)
+shape = SubResource("RectangleShape2D_n5na7")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1425873077]
+offset_left = -20.0
+offset_top = -26.0
+offset_right = 20.0
+offset_bottom = -20.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1282243277]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1414769986]
+shape = SubResource("CircleShape2D_yljsd")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=185678913]
+material = SubResource("ShaderMaterial_8t03e")
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_n5na7")
+animation = &"idle"

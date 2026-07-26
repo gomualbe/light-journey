@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://doi63g8wwdgr0"]
+
+[ext_resource type="Script" uid="uid://djv5t5wjnyasr" path="res://Player.gd" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://dnfcfdxvlu1jm" path="res://Proiettile.tscn" id="2_kpjcp"]
+[ext_resource type="Shader" uid="uid://be8ybgvf4t11p" path="res://silhouette.gdshader" id="3_e80uo"]
+[ext_resource type="Texture2D" uid="uid://bsyumnul0aiso" path="res://Assets/Characters/Player/spritesheets/player-idle.png" id="3_kne1u"]
+[ext_resource type="Texture2D" uid="uid://b6g2yxl2ulqjw" path="res://Assets/Characters/Player/spritesheets/player-duck.png" id="4_5ncpa"]
+[ext_resource type="Texture2D" uid="uid://cuphws2jkm482" path="res://Assets/Characters/Player/spritesheets/player-run.png" id="5_wi0c6"]
+[ext_resource type="Texture2D" uid="uid://x7buioxv58ps" path="res://Assets/Characters/Player/spritesheets/player-slide.png" id="6_hp6x6"]
+[ext_resource type="Texture2D" uid="uid://vim52o3sw8rd" path="res://Assets/Characters/Player/spritesheets/player-hurt.png" id="7_hp6x6"]
+[ext_resource type="Texture2D" uid="uid://codt6uq6mjq2g" path="res://Assets/Characters/Player/spritesheets/player-jump.png" id="8_3tkgg"]
+[ext_resource type="Texture2D" uid="uid://dysxo4oicanx3" path="res://Assets/Characters/Player/spritesheets/player-wall-slide.png" id="9_d6rpx"]
+[ext_resource type="Texture2D" uid="uid://qawfp4aawii4" path="res://Assets/Characters/Player/spritesheets/player-shoot.png" id="10_3tkgg"]
+[ext_resource type="AudioStream" uid="uid://bymj5nfc7el2h" path="res://Audio/land.wav" id="11_l6ohk"]
+[ext_resource type="AudioStream" uid="uid://bx32lhd73epym" path="res://Audio/switch.wav" id="11_oudfo"]
+[ext_resource type="AudioStream" uid="uid://drxxmhf1buik4" path="res://Audio/Laser_Shoot.wav" id="12_oudfo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpg67"]
+size = Vector2(24, 41)
+
+[sub_resource type="Gradient" id="Gradient_6po1k"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dpg67"]
+gradient = SubResource("Gradient_6po1k")
+width = 1000
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hp6x6"]
+shader = ExtResource("3_e80uo")
+shader_parameter/tinta = Color(1, 1, 1, 1)
+shader_parameter/forza = 1.0
+shader_parameter/luminosita = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6ohk"]
+atlas = ExtResource("4_5ncpa")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oudfo"]
+atlas = ExtResource("4_5ncpa")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6rpx"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3kul"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jatw7"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(64, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv870"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(96, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efikj"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(128, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itxgx"]
+atlas = ExtResource("5_wi0c6")
+region = Rect2(160, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgsek"]
+atlas = ExtResource("6_hp6x6")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h84ma"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47wu6"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdg3f"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(64, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(96, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(128, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi0c6"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(160, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd78s"]
+atlas = ExtResource("9_d6rpx")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ictha"]
+atlas = ExtResource("9_d6rpx")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pi4m"]
+atlas = ExtResource("8_3tkgg")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg6sq"]
+atlas = ExtResource("8_3tkgg")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n1s8"]
+atlas = ExtResource("10_3tkgg")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vjad"]
+atlas = ExtResource("10_3tkgg")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt0h1"]
+atlas = ExtResource("10_3tkgg")
+region = Rect2(64, 0, 32, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yljsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6ohk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oudfo")
+}],
+"loop": 0,
+"name": &"caduta",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6rpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3kul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jatw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv870")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efikj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itxgx")
+}],
+"loop": 1,
+"name": &"corsa",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgsek")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h84ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47wu6")
+}],
+"loop": 1,
+"name": &"ferito",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e80uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxr5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtqjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ncpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi0c6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd78s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ictha")
+}],
+"loop": 1,
+"name": &"muro",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pi4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg6sq")
+}],
+"loop": 0,
+"name": &"salto",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n1s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vjad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt0h1")
+}],
+"loop": 1,
+"name": &"sparo",
+"speed": 4.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1383715177]
+script = ExtResource("1_xhfnw")
+projectile_scene = ExtResource("2_kpjcp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1669696423]
+position = Vector2(-1, 5.5)
+shape = SubResource("RectangleShape2D_dpg67")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=753040483]
+color = Color(0.8629238, 0.9649169, 0.9696608, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_dpg67")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1153766562]
+position = Vector2(22, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1531842187]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=346685306]
+material = SubResource("ShaderMaterial_hp6x6")
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_yljsd")
+animation = &"muro"
+frame_progress = 0.47737187
+
+[node name="SuonoSalto" type="AudioStreamPlayer" parent="." unique_id=1215717292]
+stream = ExtResource("11_oudfo")
+
+[node name="SuonoSparo" type="AudioStreamPlayer" parent="." unique_id=993166167]
+stream = ExtResource("12_oudfo")
+
+[node name="SuonoFerito" type="AudioStreamPlayer" parent="." unique_id=1108984772]
+stream = ExtResource("11_l6ohk")

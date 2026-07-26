@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Build/export output (rigenerabile da Project > Export, contiene .wasm/.pck/.zip pesanti)
+/builds/
+
+# OS junk
+.DS_Store
+Thumbs.db

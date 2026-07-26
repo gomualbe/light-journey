@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dttr11iujo7se"]
+
+[ext_resource type="Script" uid="uid://b7eem8vfwr6go" path="res://HUD.gd" id="1_n10im"]
+[ext_resource type="FontFile" uid="uid://c2qvus2yi50ni" path="res://PressStart2P.ttf" id="2_u6ohr"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1626747958]
+script = ExtResource("1_n10im")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1234408619]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=1977675302]
+layout_mode = 2
+
+[node name="BarraLuce" type="ProgressBar" parent="MarginContainer/VBox" unique_id=951172996]
+custom_minimum_size = Vector2(300, 16)
+layout_mode = 2
+
+[node name="Tempo" type="Label" parent="MarginContainer/VBox" unique_id=2070363714]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u6ohr")
+theme_override_font_sizes/font_size = 13

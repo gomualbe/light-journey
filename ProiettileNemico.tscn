@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://d0i2cdo21e7in"]
+
+[ext_resource type="Script" uid="uid://7bnfj78etv8n" path="res://Proiettile.gd" id="1_ghq4e"]
+[ext_resource type="Shader" uid="uid://be8ybgvf4t11p" path="res://silhouette.gdshader" id="2_a520r"]
+[ext_resource type="Texture2D" uid="uid://b7buvpn1kdbni" path="res://Assets/Fx/Spritesheets/player-shoot-hit.png" id="3_7f3xa"]
+[ext_resource type="Texture2D" uid="uid://bhsq8wia8qkyk" path="res://Assets/Fx/Spritesheets/player-shoot.png" id="3_om47n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5na7"]
+radius = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yljsd"]
+shader = ExtResource("2_a520r")
+shader_parameter/tinta = Color(0.24780053, 0.24780053, 0.33183005, 1)
+shader_parameter/forza = 1.0
+shader_parameter/luminosita = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4npqp"]
+atlas = ExtResource("3_7f3xa")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebix5"]
+atlas = ExtResource("3_7f3xa")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jt2v"]
+atlas = ExtResource("3_7f3xa")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ennfx"]
+atlas = ExtResource("3_7f3xa")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f3xa"]
+atlas = ExtResource("3_om47n")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loxgy"]
+atlas = ExtResource("3_om47n")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yye5"]
+atlas = ExtResource("3_om47n")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l18hx"]
+atlas = ExtResource("3_om47n")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5na7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4npqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebix5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jt2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ennfx")
+}],
+"loop": 0,
+"name": &"impatto",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f3xa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_loxgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yye5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l18hx")
+}],
+"loop": 1,
+"name": &"volo",
+"speed": 7.0
+}]
+
+[node name="Proiettile" type="Area2D" unique_id=895283914]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_ghq4e")
+speed = 450.0
+danno = 6.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=697169780]
+shape = SubResource("CircleShape2D_n5na7")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=670189487]
+material = SubResource("ShaderMaterial_yljsd")
+sprite_frames = SubResource("SpriteFrames_n5na7")
+animation = &"impatto"
+autoplay = "volo"
